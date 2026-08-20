@@ -1,0 +1,20 @@
+{
+  "name": "hans-skills",
+  "interface": {
+    "displayName": "Hans Skills"
+  },
+  "plugins": [
+    {
+      "name": "set-dsp-phase-4-handover",
+      "source": {
+        "source": "local",
+        "path": "./plugins/set-dsp-phase-4-handover"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

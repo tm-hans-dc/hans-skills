@@ -1,0 +1,22 @@
+{
+  "name": "set-dsp-phase-4-handover",
+  "version": "1.0.0",
+  "description": "Prepare, maintain, or answer questions about the SET DSP Phase 4 engineering handover.",
+  "author": {
+    "name": "Hans Gabriel De Castro",
+    "url": "https://github.com/tm-hans-dc"
+  },
+  "repository": "https://github.com/tm-hans-dc/hans-skills",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "SET DSP Phase 4 Handover",
+    "shortDescription": "SET DSP Phase 4 engineering handover workflow",
+    "longDescription": "Provides the project context, operational references, responsibilities, repositories, and handover checklist for SET DSP Phase 4.",
+    "developerName": "Hans Skills",
+    "category": "Productivity",
+    "capabilities": ["Read"],
+    "defaultPrompt": [
+      "Use the SET DSP Phase 4 handover skill to answer this project question."
+    ]
+  }
+}
