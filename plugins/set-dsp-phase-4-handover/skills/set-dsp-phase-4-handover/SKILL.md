@@ -53,6 +53,7 @@ Hans’s Phase 4 responsibilities were:
 - Maintain and troubleshoot the ML pipeline for A005 and T007, including bug fixes, backports, cache validation, and Tika-server concurrency investigation.
 - Run and analyze 126-file test sets, including cold-cache runs and critical ML-pipeline processing-time measurements.
 - Update the AR/AN Engineering Design Document, support SIT/UAT readiness and issue triage, and hand over the work to Ong.
+- Delete previous manual deployments of gpt-5.4 in Azure by Best and properly update set-dsp-iac-azure to deploy gpt-5.4
 
 ## Repositories modified
 
@@ -65,8 +66,18 @@ The following are repositories Hans modified or studied for Phase 4. Start with 
 | [`thinkingmachines/set-dsp-de`](https://github.com/thinkingmachines/set-dsp-de) | Data-engineering dependencies and project integration | Modified during Phase 4; inspect Hans’s branches and merged changes |
 | [`thinkingmachines/set-dsp-db`](https://github.com/thinkingmachines/set-dsp-db) | Database-related project dependencies and integrations | Modified during Phase 4; inspect Hans’s branches and merged changes |
 | [`thinkingmachines/set-dsp-output-api`](https://github.com/thinkingmachines/set-dsp-output-api) | API-response speed benchmarking | Hans created branches and studied/benchmarked the repository; the work was not proceeded with |
+| [`thinkingmachines/set-dsp-iac-azure`](https://github.com/thinkingmachines/set-dsp-iac-azure) | Azure OpenAI, APIM, and Document Intelligence Terraform infrastructure; GPT-5.4 deployment and APIM subscription-key preservation | GPT-5.4 deployment work and the APIM subscription replacement fix; inspect the latest merged PRs and the repository README before operating |
 
 Before changing any repository, inspect the latest merged PRs, Hans’s branches, deployment configuration, environment-specific cache settings, and the current CI/deployment runbooks.
+
+### Azure infrastructure handover
+
+- Read the [`set-dsp-iac-azure` Terraform README](https://github.com/thinkingmachines/set-dsp-iac-azure/blob/develop/terraform/README.md) before planning or applying infrastructure changes.
+- The repository has separate Terraform roots for `staging` (the DEV Azure environment) and `production`. Do not assume that the Terraform directory name matches the application environment name.
+- The CodeBuild workflow obtains environment configuration from AWS Systems Manager Parameter Store and runs Terraform for the selected `TF_ENV`. The environment-specific `terraform_tfvars` value must contain the APIM subscription identifier required by the module. Never copy secret values into this skill or into pull requests.
+- The GPT-5.4 deployment is defined in `terraform/modules/gptstack/openai.tf`. The current configuration uses model version `2026-03-05` and environment-specific capacity. Review the Terraform plan before applying.
+- The APIM subscription is intentionally preserved. The resource uses a fixed `subscription_id`, `prevent_destroy`, and an `api_id` lifecycle ignore for the harmless `openai-api` versus `openai-api;rev=1` representation difference. If a plan says that `openai_sub` must be replaced, stop and investigate before applying; replacement regenerates the APIM key and can break callers until the managed secret is updated.
+- After an infrastructure deployment, verify both Azure OpenAI regional accounts and the managed APIM endpoint. Then verify the application secret through the approved secret-management procedure without displaying or recording the key.
 
 ## Project files to review
 
@@ -100,4 +111,3 @@ Google Drive search results do not reliably expose a per-user edit history. The 
 - Keep `set-dsp-output-api` marked as benchmark/study work unless implementation resumes.
 - Add a Drive file only after checking its version history or activity pane for Hans’s edits.
 - Keep environment secrets, credentials, and private production data out of this skill; link to approved internal runbooks instead.
-

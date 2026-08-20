@@ -1,6 +1,6 @@
 # SET-DSP Phase 4 References
 
-Last reviewed: **2026-08-14**
+Last reviewed: **2026-08-20**
 
 ## Collaboration
 
@@ -26,12 +26,13 @@ Unique repositories are deduplicated by verified Git remote URL.
 - [`set-dsp-de`](https://github.com/thinkingmachines/set-dsp-de) — document ingestion and `ingestion_run_id` metadata.
 - [`set-dsp-uc4`](https://github.com/thinkingmachines/set-dsp-uc4) — UC4 unified financial-statement pipeline, critical highlights, and SLA/performance work.
 - [`set-dsp-k8s`](https://github.com/thinkingmachines/set-dsp-k8s) — Dagster/EKS Helm values, Flux branches, and environment configuration.
+- [`set-dsp-iac-azure](https://github.com/thinkingmachines/set-dsp-iac-azure) - infrastructure code for setting up cloud resources in Azure.
 
 ### Supporting / adjacent
 
 - [`set-dsp-docs`](https://github.com/thinkingmachines/set-dsp-docs) — cross-repository documentation and workspace tooling.
 - [`set-dsp-iac`](https://github.com/thinkingmachines/set-dsp-iac) — AWS infrastructure (EKS, RDS, S3, ECR).
-- [`set-dsp-iac-azure`](https://github.com/thinkingmachines/set-dsp-iac-azure) — Azure OpenAI, APIM, and Document Intelligence infrastructure.
+- [`set-dsp-iac-azure`](https://github.com/thinkingmachines/set-dsp-iac-azure) — Azure OpenAI, APIM, Document Intelligence, private networking, and Terraform deployment automation. Read its [`terraform/README.md`](https://github.com/thinkingmachines/set-dsp-iac-azure/blob/develop/terraform/README.md) before making an infrastructure change.
 - [`set-dsp-mle`](https://github.com/thinkingmachines/set-dsp-mle) — ML Engineering / UC1 processing context.
 - [`set-dsp-output-api`](https://github.com/thinkingmachines/set-dsp-output-api) — shared Output API for extracted results.
 
@@ -52,6 +53,18 @@ Unique repositories are deduplicated by verified Git remote URL.
 - [`set-dsp-de/docs/uc4-ingestion.md`](./set-dsp-de/docs/uc4-ingestion.md) — UC4 ingestion reference.
 - [`set-dsp-db/docs/README.md`](./set-dsp-db/docs/README.md) — RDS access and migration reference.
 - [`set-dsp-uc4/Readme.md`](./set-dsp-uc4/Readme.md) — UC4 repository entry point.
+- [`set-dsp-iac-azure/terraform/README.md`](https://github.com/thinkingmachines/set-dsp-iac-azure/blob/develop/terraform/README.md) — Azure Terraform prerequisites, environment setup, state backend, planning, and apply workflow.
+- [`set-dsp-iac-azure/buildspec.yaml`](https://github.com/thinkingmachines/set-dsp-iac-azure/blob/develop/buildspec.yaml) — CodeBuild bootstrap and Terraform deployment workflow. It retrieves environment configuration from AWS Systems Manager Parameter Store.
+
+## Azure IaC handover notes
+
+- The Azure IaC repository has two Terraform roots: `terraform/staging` provisions the DEV environment, while `terraform/production` provisions production. Check the selected `TF_ENV` and pipeline before any operation.
+- There is no separate Azure UAT Terraform root. Confirm which Azure endpoint the UC4 environment under test uses; UAT verification may use an endpoint shared with the development setup.
+- GPT-5.4 is defined in `terraform/modules/gptstack/openai.tf`. The deployment name is `gpt-5.4`, the model version is `2026-03-05`, and capacity is selected by environment. Both regional Azure OpenAI accounts must be healthy after deployment.
+- The APIM subscription resource is in `terraform/modules/gptstack/api_management.tf`. Its subscription identifier is supplied as the `apim_subscription_id` Terraform variable. The environment-specific AWS Systems Manager `terraform_tfvars` parameter must include that variable before CodeBuild runs.
+- A previous deployment replaced the APIM subscription because Azure returned two equivalent API identifiers: `openai-api` and `openai-api;rev=1`. The replacement regenerated the APIM key. The current Terraform lifecycle protection preserves the subscription and ignores this representation-only `api_id` difference. A plan showing `openai_sub` replacement must be treated as a deployment blocker.
+- Normal validation is: review the Terraform plan, confirm there is no APIM subscription replacement, apply through the approved CodeBuild pipeline, run regional Azure OpenAI checks, and then test the managed APIM endpoint. Keep API keys and secret values only in the approved secret-management systems.
+- The CodeBuild bootstrap previously failed when the Azure CLI installer encountered an unavailable third-party APT repository. The repository now isolates that repository failure before installing Azure CLI; if the install step fails again, inspect the CodeBuild image and package sources before changing Terraform.
 
 ## Contacts
 

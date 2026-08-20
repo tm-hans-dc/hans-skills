@@ -1,6 +1,6 @@
 {
   "name": "set-dsp-phase-4-handover",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Prepare, maintain, or answer questions about the SET DSP Phase 4 engineering handover.",
   "author": {
     "name": "Hans Gabriel De Castro",
@@ -14,7 +14,7 @@
     "longDescription": "Provides the project context, operational references, responsibilities, repositories, and handover checklist for SET DSP Phase 4.",
     "developerName": "Hans Skills",
     "category": "Productivity",
-    "capabilities": ["Read"],
+    "capabilities": ["Read", "Write"],
     "defaultPrompt": [
       "Use the SET DSP Phase 4 handover skill to answer this project question."
     ]
