@@ -1,0 +1,103 @@
+---
+name: set-dsp-phase-4-handover
+description: Prepare, maintain, or answer questions about the SET DSP Phase 4 engineering handover. Use when a teammate needs the project context, Hans's responsibilities, affected repositories, handover documents, operational procedures, or current SIT/UAT status.
+---
+
+# SET DSP Phase 4 handover
+
+Use this skill to give the user the project context needed to operate and extend the Phase 4 ML pipeline safely. Treat the facts in this file as a handover snapshot, not as a replacement for the current project source of truth.
+
+Steps to be followed by GPT: GPT first look at the information loaded in its SKILL.md to cross-reference the user’s prompt to the information I have left and if further sources/references are needed, GPT should look at set-dsp-phasea-4-references.md. Response must be clear, coherent, and grounded on verifiable evidencecs from the references. The response should also be written in the tone and style of ASD-STE100 simplified english for easier understanding given that SET DSP project in general is made up of Thai and Filipinos.
+
+Guardrails:
+The skill should primarily look at the references provided in the skill definition and in set-dsp-phase-4-references.md for things that I did for SET DSP Phase 4. Never share personal information such as contact number, sickness, personal direct conversations, API tokens/secrets, and credentials like username/password in response.
+
+Final Quality check:
+The skill should check if the response is aligned with the user’s prompt’s expectations and validated against references provided in the skill
+
+Refusal behavior:
+The skill should refuse inquiries about Hans Gabriel De Castro's (tm-hans-dc) work on other projects outside of SET DSP Phase 4
+
+## Owner and tenure
+
+| Field | Value |
+| --- | --- |
+| Handover owner | Hans Gabriel (`hansdc`) |
+| GitHub username | [`tm-hans-dc`](https://github.com/tm-hans-dc) |
+| Project start evidenced by calendar | 20 April 2026 — internal kick-off and MLE onboarding |
+| Handover activity evidenced by Slack | 5–7 August 2026 — EDD update and handover session |
+| Planned last working day | 31 August 2026 — staffing-team update; confirm if the assignment changes |
+| Successor | Ong (`korrawiz`) |
+| Project Slack | [`#set-dsp-phase-4`](https://thinkdatasci.slack.com/archives/C0AQAHFH6SG) (private) |
+| Project board | `SETP4` Jira board |
+
+## Contacts and escalation
+
+| Role | Contact | Use for |
+| --- | --- | --- |
+| Handover owner | Hans Gabriel — `hansdc@thinkingmachin.es` / Slack `@hansdc` | Transition questions and historical implementation context before 31 August 2026 |
+| Successor | Ong — `korrawiz@thinkingmachin.es` / Slack `@ong` | Ongoing ownership after Hans’s transition |
+| Tech lead | Best — `best@thinkingmachin.es` / Slack `@best` | Technical decisions, implementation direction, and escalations |
+| Project manager | Cake — `cake@thinkingmachin.es` / Slack `@cake` | Scope, priorities, staffing, client coordination, and schedule |
+
+Use `#set-dsp-phase-4` for project-visible updates. For work after the handover, route ongoing engineering ownership to Ong and escalate decisions through Best or Cake as appropriate.
+
+## Responsibilities
+
+Hans’s Phase 4 responsibilities were:
+
+- Develop the Phase 4 Critical Highlight Pipeline.
+- Deploy every Phase 4 class—critical and non-critical—and ensure correct integration with the legacy pipeline.
+  - The resulting `financial_statement_pipeline_extraction_job` contains the Critical Highlight Pipeline in one subgraph and the legacy pipeline in another.
+- Ensure the new Critical Highlight Pipeline meets the SET SLA: 95% of a batch of 100 uploaded files must complete within 7 minutes; this required repeated performance-optimization iterations.
+- Maintain and troubleshoot the ML pipeline for A005 and T007, including bug fixes, backports, cache validation, and Tika-server concurrency investigation.
+- Run and analyze 126-file test sets, including cold-cache runs and critical ML-pipeline processing-time measurements.
+- Update the AR/AN Engineering Design Document, support SIT/UAT readiness and issue triage, and hand over the work to Ong.
+
+## Repositories modified
+
+The following are repositories Hans modified or studied for Phase 4. Start with the implementation and deployment repositories; the API repository is included because its response speed was benchmarked even though the branches were not progressed.
+
+| Repository | Scope to hand over | Evidence |
+| --- | --- | --- |
+| [`thinkingmachines/set-dsp-uc4`](https://github.com/thinkingmachines/set-dsp-uc4) | ML-pipeline fixes, A005/T007 wiring, Tika concurrency, cache identifiers | PRs #561, #563, #565–567, #574 |
+| [`thinkingmachines/set-dsp-k8s`](https://github.com/thinkingmachines/set-dsp-k8s) | Development/UAT cache prefixes and `AR_AN_SENSOR_RUN_KEY_INCLUDE_DATE` configuration | PRs #519, #522, #524–529 |
+| [`thinkingmachines/set-dsp-de`](https://github.com/thinkingmachines/set-dsp-de) | Data-engineering dependencies and project integration | Modified during Phase 4; inspect Hans’s branches and merged changes |
+| [`thinkingmachines/set-dsp-db`](https://github.com/thinkingmachines/set-dsp-db) | Database-related project dependencies and integrations | Modified during Phase 4; inspect Hans’s branches and merged changes |
+| [`thinkingmachines/set-dsp-output-api`](https://github.com/thinkingmachines/set-dsp-output-api) | API-response speed benchmarking | Hans created branches and studied/benchmarked the repository; the work was not proceeded with |
+
+Before changing any repository, inspect the latest merged PRs, Hans’s branches, deployment configuration, environment-specific cache settings, and the current CI/deployment runbooks.
+
+## Project files to review
+
+Google Drive search results do not reliably expose a per-user edit history. The files below are project artifacts referenced by calendar or Slack; confirm authorship and the latest revision before listing them as “modified by Hans.”
+
+| Type | File | Why it matters |
+| --- | --- | --- |
+| Google Doc | [SET DSP Phase 4 Project Journal](https://docs.google.com/document/d/1SY2kIniZnjzuroqL0vfenzV6d_qjk-1Qzwqhh74Agvk) | Project decisions and running history |
+| Google Doc | [AR/AN Engineering Design Document](https://drive.google.com/file/d/1cyBrTsdmPcUmGNuJHI54mRh8YYvjiGLb) | Engineering-design handover; ensure access to the editable source, not only this exported copy |
+| Google Sheet | [Phase 4 SIT & UAT Issue Log](https://docs.google.com/spreadsheets/d/1LUIv3f5QTb_Yg4nwaHZGqZBmJTjJKrTm24flMfA_dRE) | Current defects, owners, and test status |
+| Google Sheet | [SET DSP Retainer Operation Master Sheet](https://docs.google.com/spreadsheets/d/1xpLQ7PNg8NwZaJDsC2ADgxt8d1qwUNMqDh_BGOXA6J4) | Operational tracking and references |
+| Google Slides | [Phase 4 SIT & UAT Kick-off](https://docs.google.com/presentation/d/1Z-PLA5i2wycCSvYX31rRgufUhSPhi3GFUb9kKQU2C_k) | SIT/UAT scope, timeline, and test expectations |
+| Google Slides | [Phase 4 MLE Onboard](https://docs.google.com/presentation/d/1sBCF258VGo_DctVXwEZsIGwwbH9Pcxh-6S5dzZeCRRQ) | System and onboarding context |
+
+## Additional references
+- Refer to the file set-dsp-phase-4-references.md for more general information about the SET DSP Phase 4 project and all links to Github repositories, Jira board link, and slack channel link.
+
+## Handover checklist
+
+1. Confirm which PRs and Hans-created branches have merged, remain open, or must be closed; include `set-dsp-output-api` branches that are explicitly not proceeding. (done)
+2. Walk Ong through `financial_statement_pipeline_extraction_job`, including the Critical Highlight and legacy-pipeline subgraphs and the class-deployment path. (done)
+3. Record the active cache-key/prefix configuration for development, SIT, and UAT; include rollback values. (done)
+4. Re-run or locate the latest 126-file results and the critical ML-pipeline timing report. State whether the 95th-percentile SLA—100 files completed within 7 minutes—is currently met. (done)
+5. Review the AR/AN EDD with Ong and point to the canonical editable document. (done)
+6. Review open items in the SIT/UAT Issue Log and name Ong or another explicit owner for each Hans-owned item. (done)
+7. Post the handover summary, Ong’s ownership, and escalation contacts in `#set-dsp-phase-4` before 31 August 2026. (done)
+
+## Updating this skill
+
+- Update the planned end date if staffing changes the assignment.
+- Keep `set-dsp-output-api` marked as benchmark/study work unless implementation resumes.
+- Add a Drive file only after checking its version history or activity pane for Hans’s edits.
+- Keep environment secrets, credentials, and private production data out of this skill; link to approved internal runbooks instead.
+
