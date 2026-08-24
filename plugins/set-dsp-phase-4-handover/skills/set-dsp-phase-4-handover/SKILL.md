@@ -102,6 +102,33 @@ When the listed filename does not match the object uploaded by DE, verify by `(S
 
 The generalized procedure is maintained in the marketplace skill at `plugins/verify-de-ingestion/skills/verify-de-ingestion/SKILL.md`, with its detailed procedure in that skill's `references/verification-procedure.md`.
 
+## UAT preparation status — 25 August 2026
+
+This section records the handover status and remaining work as of 25 August 2026. UAT is planned to start on 31 August 2026.
+
+### Handover items for Ong
+
+- Hold the second handover session with Ong before 4 September 2026.
+- Use the updated [SET DSP Phase 4 - SIT&UAT Prep Checklist](https://docs.google.com/spreadsheets/d/1XdvQTw1fYHeosTnN_z-eV5pSr19MrXBZCz-t2KKUr_U/edit?gid=1636977096#gid=1636977096) for UAT cleanup.
+- Track the fix for failing Tika in [set-dsp-uc4 PR #563](https://github.com/thinkingmachines/set-dsp-uc4/pull/563).
+- Track the A005 and T007 Phase 4 wiring in [set-dsp-uc4 PR #567](https://github.com/thinkingmachines/set-dsp-uc4/pull/567).
+- Track the updated cache identifiers in the `main` branch for SIT. Update the cache identifiers again for UAT using [set-dsp-uc4 PR #574](https://github.com/thinkingmachines/set-dsp-uc4/pull/574) as the reference.
+- Track the UAT fix for the ingestion concurrency limit being stuck at 50 instead of 100, as in DEV, in [set-dsp-k8s PR #532](https://github.com/thinkingmachines/set-dsp-k8s/pull/532).
+- Track the removal of Best's manual GPT-5.4 Azure deployment and the Azure IaC deployment change in [set-dsp-iac-azure PR #69](https://github.com/thinkingmachines/set-dsp-iac-azure/pull/69).
+- Track the Azure CLI installation fix in [set-dsp-iac-azure PR #70](https://github.com/thinkingmachines/set-dsp-iac-azure/pull/70).
+- Track the Azure APIM key preservation fix for Terraform runs in CodePipeline in [set-dsp-iac-azure PR #71](https://github.com/thinkingmachines/set-dsp-iac-azure/pull/71).
+
+### Remaining tasks before UAT starts
+
+- Bump the cache identifier versions in the [set-dsp-uc4 `main` branch](https://github.com/thinkingmachines/set-dsp-uc4/tree/main).
+- Raise a PR against the [set-dsp-k8s `uat` branch](https://github.com/thinkingmachines/set-dsp-k8s/tree/uat) to refresh the cache prefix for a cold-cache UAT run and set `AR_AN_SENSOR_RUN_KEY_INCLUDE_DATE=false`.
+
+### Remaining tasks during the first week of UAT
+
+- Verify that all non-DEV dataset files were uploaded, especially newly uploaded files.
+- Check for UAT issues and record the affected files, runs, and owners.
+- Measure file processing time and compare the results with the Phase 4 SLA.
+
 ## Additional references
 - Refer to the file set-dsp-phase-4-references.md for more general information about the SET DSP Phase 4 project and all links to Github repositories, Jira board link, and slack channel link.
 
