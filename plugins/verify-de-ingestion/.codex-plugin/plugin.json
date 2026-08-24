@@ -1,0 +1,22 @@
+{
+  "name": "verify-de-ingestion",
+  "version": "1.0.0",
+  "description": "Investigate whether DE-ingested Thai financial-statement files exist in an S3 sensor-date prefix by matching Symbol, Year, and Quarter, then produce ordered verification reports.",
+  "author": {
+    "name": "Hans Gabriel De Castro",
+    "url": "https://github.com/tm-hans-dc"
+  },
+  "repository": "https://github.com/tm-hans-dc/hans-skills",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DE Ingestion Verification",
+    "shortDescription": "Verify DE-ingested files against Symbol/Year/Quarter lists",
+    "longDescription": "Provides a safe, repeatable workflow for using verify_de_ingestion.py, handling renamed files and corrected symbols, preserving source-row order, and producing S3-key reports.",
+    "developerName": "Hans Skills",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Use the DE ingestion verification skill to investigate the requested S3 sensor-date prefix."
+    ]
+  }
+}

@@ -92,6 +92,16 @@ Google Drive search results do not reliably expose a per-user edit history. The 
 | Google Slides | [Phase 4 SIT & UAT Kick-off](https://docs.google.com/presentation/d/1Z-PLA5i2wycCSvYX31rRgufUhSPhi3GFUb9kKQU2C_k) | SIT/UAT scope, timeline, and test expectations |
 | Google Slides | [Phase 4 MLE Onboard](https://docs.google.com/presentation/d/1sBCF258VGo_DctVXwEZsIGwwbH9Pcxh-6S5dzZeCRRQ) | System and onboarding context |
 
+### Non-dev dataset verification context
+
+The non-dev dataset used for the Phase 4 SIT/UAT ingestion investigation was exported from the [Phase 4 SIT & UAT Issue Log Google Sheet](https://docs.google.com/spreadsheets/d/1LUIv3f5QTb_Yg4nwaHZGqZBmJTjJKrTm24flMfA_dRE/edit?gid=718933744#gid=718933744).
+
+At the end of SIT, SET informed the team through Cake that five files in the 24-file dataset would be replaced. The five replacement files were not yet uploaded for the UAT verification. Rows marked `SET Note = อัพโหลดเพิ่ม on 1 Sep` in the working export represent those deferred uploads. Treat the note as dataset context and confirm the current upload status before checking them.
+
+When the listed filename does not match the object uploaded by DE, verify by `(Symbol, Year, Quarter)` using the `verify-de-ingestion` skill. In the completed investigation, six missing rows had corrected symbols in `Remark`: `JKN → JMT`, `MAX → MBAX`, `PRIME → PRIN`, `SMK → SMT`, and `TURTLE → TVDH` for both quarters. The corrected verification matched all 24 uploaded files.
+
+The generalized procedure is maintained in the marketplace skill at `plugins/verify-de-ingestion/skills/verify-de-ingestion/SKILL.md`, with its detailed procedure in that skill's `references/verification-procedure.md`.
+
 ## Additional references
 - Refer to the file set-dsp-phase-4-references.md for more general information about the SET DSP Phase 4 project and all links to Github repositories, Jira board link, and slack channel link.
 
