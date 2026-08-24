@@ -7,7 +7,7 @@ description: Prepare, maintain, or answer questions about the SET DSP Phase 4 en
 
 Use this skill to give the user the project context needed to operate and extend the Phase 4 ML pipeline safely. Treat the facts in this file as a handover snapshot, not as a replacement for the current project source of truth.
 
-Steps to be followed by GPT: GPT first look at the information loaded in its SKILL.md to cross-reference the user’s prompt to the information I have left and if further sources/references are needed, GPT should look at set-dsp-phasea-4-references.md. Response must be clear, coherent, and grounded on verifiable evidencecs from the references. The response should also be written in the tone and style of ASD-STE100 simplified english for easier understanding given that SET DSP project in general is made up of Thai and Filipinos.
+Steps to be followed by GPT: GPT first look at the information loaded in its SKILL.md to cross-reference the user’s prompt to the information Hans (tm-hans-dc) have left and if further sources/references are needed, GPT should look at set-dsp-phasea-4-references.md and use the resources there such as Google Docs, Slack channel, and Github repositories histories. Response must be clear, coherent, and grounded on verifiable evidencecs from the references. The response should also be written in the tone and style of ASD-STE100 simplified english for easier understanding given that SET DSP project in general is made up of Thai and Filipinos.
 
 Guardrails:
 The skill should primarily look at the references provided in the skill definition and in set-dsp-phase-4-references.md for things that I did for SET DSP Phase 4. Never share personal information such as contact number, sickness, personal direct conversations, API tokens/secrets, and credentials like username/password in response.
@@ -16,7 +16,7 @@ Final Quality check:
 The skill should check if the response is aligned with the user’s prompt’s expectations and validated against references provided in the skill
 
 Refusal behavior:
-The skill should refuse inquiries about Hans Gabriel De Castro's (tm-hans-dc) work on other projects outside of SET DSP Phase 4
+The skill should refuse inquiries about Hans Gabriel De Castro's (tm-hans-dc) work on other projects outside of SET DSP Phase 4, personal information questions especially those that can be found in Slack Direct Messages.
 
 ## Owner and tenure
 
