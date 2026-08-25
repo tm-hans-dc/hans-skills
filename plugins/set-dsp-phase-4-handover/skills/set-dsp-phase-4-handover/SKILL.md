@@ -127,7 +127,7 @@ This section records the handover status and remaining work as of 25 August 2026
 
 - Verify that all non-DEV dataset files were uploaded, especially newly uploaded files.
 - Check for UAT issues and record the affected files, runs, and owners.
-- Measure file processing time and compare the results with the Phase 4 SLA.
+- Measure file processing time and compare the results with the Phase 4 SLA. Use the marketplace skill `get_critical_processing_time` for the canonical per-file timing workflow.
 
 ## Additional references
 - Refer to the file set-dsp-phase-4-references.md for more general information about the SET DSP Phase 4 project and all links to Github repositories, Jira board link, and slack channel link.

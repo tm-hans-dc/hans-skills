@@ -1,0 +1,22 @@
+{
+  "name": "get_critical_processing_time",
+  "version": "1.0.0",
+  "description": "Get read-only per-file processing times for the SET DSP critical financial-statement pipeline from canonical timing records.",
+  "author": {
+    "name": "Hans Gabriel De Castro",
+    "url": "https://github.com/tm-hans-dc"
+  },
+  "repository": "https://github.com/tm-hans-dc/hans-skills",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Critical Processing Time",
+    "shortDescription": "Get critical pipeline processing times",
+    "longDescription": "Provides a read-only workflow for per-file critical-fin processing-time reports, explicit UTC windows, manifest matching, timing-status handling, and evidence CSVs.",
+    "developerName": "Hans Skills",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Use the critical processing-time skill to get the requested per-file processing times."
+    ]
+  }
+}
