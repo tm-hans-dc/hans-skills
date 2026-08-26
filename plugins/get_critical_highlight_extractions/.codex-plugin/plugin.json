@@ -1,0 +1,22 @@
+{
+  "name": "get_critical_highlight_extractions",
+  "version": "1.0.0",
+  "description": "Get read-only critical-highlight extraction codes and labels for SET DSP financial-statement sensor runs.",
+  "author": {
+    "name": "Hans Gabriel De Castro",
+    "url": "https://github.com/tm-hans-dc"
+  },
+  "repository": "https://github.com/tm-hans-dc/hans-skills",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Critical Highlight Extractions",
+    "shortDescription": "Get critical highlight extraction results",
+    "longDescription": "Provides a read-only workflow for matching sensor-launched financial-statement runs in Dagit, querying extracted highlight codes from RDS, and producing an enriched CSV with Symbol, Year, and Quarter.",
+    "developerName": "Hans Skills",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Use the critical highlight extractions skill to get the requested per-file highlight results."
+    ]
+  }
+}
